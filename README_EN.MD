@@ -24,7 +24,7 @@ TPNiOSOperaSDKAdapter is a custom mediation adapter that enables seamless integr
 
 - iOS 13.0+
 - TopOn SDK 6.5.34+
-- OpAdxSdk 2.15.0
+- OpAdxSdk 2.16.0
 - Xcode 16.0+
 
 ## Installation
@@ -38,10 +38,10 @@ Add the following to your `Podfile`:
 pod 'TPNiOS', '~> 6.5.34'
 
 # Opera Ads SDK
-pod 'OpAdxSdk', '2.15.0'
+pod 'OpAdxSdk', '2.16.0'
 
 # Opera Ads TopOn Adapter
-pod 'TPNiOSOperaSDKAdapter', '2.15.0.0'
+pod 'TPNiOSOperaSDKAdapter', '2.16.0.0'
 ```
 
 Then run:
@@ -247,6 +247,9 @@ Use TopOn's standard APIs to load and show ads:
 ```
 
 ## Version History
+
+### 2.16.0.0 (2026-11-26)
+- Upgraded OpAdxSdk dependency to 2.16.0
 
 ### 2.15.0.0 (2026-10-10)
 - Upgraded OpAdxSdk dependency to 2.15.0
