@@ -41,7 +41,7 @@ pod 'TPNiOS', '~> 6.5.34'
 pod 'OpAdxSdk', '2.16.0'
 
 # Opera Ads TopOn Adapter
-pod 'TPNiOSOperaSDKAdapter', '2.16.0.0'
+pod 'TPNiOSOperaSDKAdapter', '2.16.0.1'
 ```
 
 Then run:
@@ -247,6 +247,9 @@ Use TopOn's standard APIs to load and show ads:
 ```
 
 ## Version History
+
+### 2.16.0.1 (2026-12-02)
+- Fix missing atOnAdVideoStart in TopOn rewarded adapter
 
 ### 2.16.0.0 (2026-11-26)
 - Upgraded OpAdxSdk dependency to 2.16.0

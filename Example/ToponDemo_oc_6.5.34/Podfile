@@ -22,7 +22,7 @@ target 'iOSDemo' do
 
     pod 'AppLovinSDK'
     pod 'OpAdxSdk', '2.16.0'
-    pod 'TPNiOSOperaSDKAdapter', '2.16.0.0'
+    pod 'TPNiOSOperaSDKAdapter', '2.16.0.1'
 
 
     # Demo UI依赖的第三库

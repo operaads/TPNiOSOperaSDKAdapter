@@ -41,7 +41,7 @@ pod 'TPNiOS', '~> 6.5.34'
 pod 'OpAdxSdk', '2.16.0'
 
 # Opera Ads TopOn 适配器
-pod 'TPNiOSOperaSDKAdapter', '2.16.0.0'
+pod 'TPNiOSOperaSDKAdapter', '2.16.0.1'
 ```
 
 然后运行：
@@ -247,6 +247,9 @@ COCOAPODS_DISABLE_HTTP2=1 pod install
 ```
 
 ## 版本历史
+
+### 2.16.0.1 (2026-12-02)
+- 修复 TopOn 激励视频适配器缺少 atOnAdVideoStart 回调的问题
 
 ### 2.16.0.0 (2026-11-26)
 - 升级依赖 OpAdxSdk 至 2.16.0
