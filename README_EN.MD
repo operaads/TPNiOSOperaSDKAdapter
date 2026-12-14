@@ -8,6 +8,43 @@ Custom adapter for integrating Opera Ads SDK with TopOn/AnyThink mediation platf
 
 English | [简体中文](README.MD)
 
+## ⚠️ Important: CocoaPods Integration Change (since 2.16.1.0)
+
+### What happened
+
+The official CocoaPods public repository **Trunk became permanently read-only on 2026-12-02** and no longer accepts new pods or new versions of existing pods (see the [CocoaPods announcement](https://blog.cocoapods.org/CocoaPods-Specs-Repo/)). As a result:
+
+- **The last version of TPNiOSOperaSDKAdapter on Trunk is `2.16.0.1`**, and the last version of its dependency **OpAdxSdk is `2.16.0`**. Starting from `2.16.1.0`, neither can be installed with `pod 'xxx', 'version'` anymore.
+- Versions already published to Trunk are **not affected** and can still be installed as before.
+- CocoaPods itself still works and `pod install` is unchanged. The TopOn mediation SDK is installed the same way as before; only the two Opera Ads pods need to switch to **git references**.
+
+### CocoaPods users: how to use 2.16.1.0 and later
+
+Change both `OpAdxSdk` and this adapter in your `Podfile` to a git URL + tag:
+
+```ruby
+# Before (from Trunk):
+# pod 'OpAdxSdk', '2.16.0'
+# pod 'TPNiOSOperaSDKAdapter', '2.16.0.1'
+
+# After (from GitHub):
+pod 'OpAdxSdk', :git => 'https://github.com/operaads/iOS-sdk.git', :tag => '2.16.1'
+pod 'TPNiOSOperaSDKAdapter', :git => 'https://github.com/operaads/TPNiOSOperaSDKAdapter.git', :tag => '2.16.1.0'
+```
+
+Then run `pod install` (or `pod update OpAdxSdk TPNiOSOperaSDKAdapter` if already installed).
+
+Notes:
+
+- **`OpAdxSdk` must be declared explicitly as a git reference in your Podfile.** The adapter podspec depends on `OpAdxSdk 2.16.1`, which is not on Trunk; declaring only the adapter makes `pod install` fail with `None of your spec sources contain a spec satisfying the dependency: OpAdxSdk (= 2.16.1)`.
+- The two tags must match: adapter `2.16.1.0` requires OpAdxSdk `2.16.1` (the first three components of the adapter version are the required OpAdxSdk version).
+- Git references **do not support version ranges such as `~>`**; update both `:tag` values manually when upgrading.
+
+### Going forward: moving to Swift Package Manager
+
+As the CocoaPods ecosystem no longer receives updates, Opera Ads iOS SDK is gradually moving to **Swift Package Manager**. `OpAdxSdk` already supports SPM (see [iOS-sdk](https://github.com/operaads/iOS-sdk)). SPM support for the adapters will be provided in a future release and documented in this README; until then, please use the git references above.
+
+
 ## Overview
 
 TPNiOSOperaSDKAdapter is a custom mediation adapter that enables seamless integration of Opera Advertising SDK (OpAdxSdk) with the TopOn (AnyThink) mediation platform. This adapter bridges Opera Ads SDK callbacks to TopOn mediation callbacks, enabling ad serving through the TopOn platform.
@@ -24,7 +61,7 @@ TPNiOSOperaSDKAdapter is a custom mediation adapter that enables seamless integr
 
 - iOS 13.0+
 - TopOn SDK 6.5.34+
-- OpAdxSdk 2.16.0
+- OpAdxSdk 2.16.1
 - Xcode 16.0+
 
 ## Installation
@@ -38,10 +75,10 @@ Add the following to your `Podfile`:
 pod 'TPNiOS', '~> 6.5.34'
 
 # Opera Ads SDK
-pod 'OpAdxSdk', '2.16.0'
+pod 'OpAdxSdk', :git => 'https://github.com/operaads/iOS-sdk.git', :tag => '2.16.1'
 
 # Opera Ads TopOn Adapter
-pod 'TPNiOSOperaSDKAdapter', '2.16.0.1'
+pod 'TPNiOSOperaSDKAdapter', :git => 'https://github.com/operaads/TPNiOSOperaSDKAdapter.git', :tag => '2.16.1.0'
 ```
 
 Then run:
@@ -247,6 +284,10 @@ Use TopOn's standard APIs to load and show ads:
 ```
 
 ## Version History
+
+### 2.16.1.0 (2026-12-14)
+- Upgraded OpAdxSdk dependency to 2.16.1
+- CocoaPods Trunk is read-only; CocoaPods integration now uses git references (see "Important" at the top)
 
 ### 2.16.0.1 (2026-12-02)
 - Fix missing atOnAdVideoStart in TopOn rewarded adapter
