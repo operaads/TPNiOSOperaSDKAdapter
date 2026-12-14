@@ -7,5 +7,5 @@
 
 #import <Foundation/Foundation.h>
 
-static NSString * const adapterVersion = @"2.16.0.1";
+static NSString * const adapterVersion = @"2.16.1.0";
 
