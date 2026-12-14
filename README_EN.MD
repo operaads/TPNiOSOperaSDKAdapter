@@ -42,7 +42,7 @@ Notes:
 
 ### Going forward: moving to Swift Package Manager
 
-As the CocoaPods ecosystem no longer receives updates, Opera Ads iOS SDK is gradually moving to **Swift Package Manager**. `OpAdxSdk` already supports SPM (see [iOS-sdk](https://github.com/operaads/iOS-sdk)). SPM support for the adapters will be provided in a future release and documented in this README; until then, please use the git references above.
+As the CocoaPods ecosystem no longer receives updates, Opera Ads iOS SDK is gradually moving to **Swift Package Manager**. **This adapter supports SPM since `2.16.1.0`** (SPM version `2.16.100`; see the mapping in [Installation > Swift Package Manager](#swift-package-manager-recommended) below). New integrations, and projects that can migrate, are recommended to use SPM; the CocoaPods git reference approach remains maintained during the transition.
 
 
 ## Overview
@@ -65,6 +65,59 @@ TPNiOSOperaSDKAdapter is a custom mediation adapter that enables seamless integr
 - Xcode 16.0+
 
 ## Installation
+
+### Swift Package Manager (Recommended)
+
+Swift Package Manager is supported since `2.16.1.0`.
+
+#### Version mapping
+
+SPM only supports three-part semantic versions (`x.y.z`), while the adapter keeps its four-part version `A.B.C.D` (the first three parts are the required OpAdxSdk version, the fourth is the adapter's own revision). Following the approach of Google Mobile Ads' official adapters, the SPM version is mapped as **`A.B.(C×100+D)`**:
+
+| Adapter version (CocoaPods tag) | SPM version (SPM tag) | Required OpAdxSdk |
+|---|---|---|
+| `2.16.1.0` | `2.16.100` | `2.16.1` |
+| `2.16.1.1` (example) | `2.16.101` | `2.16.1` |
+| `2.17.0.0` (example) | `2.17.0` | `2.17.0` |
+
+Both tags point to the same xcframework; SPM simply ignores the four-part tags.
+
+#### Add in Xcode
+
+1. Select **File > Add Package Dependencies...**
+2. Enter the repository URL:
+   ```
+   https://github.com/operaads/TPNiOSOperaSDKAdapter
+   ```
+3. Set Dependency Rule to **Exact Version** and enter `2.16.100`
+4. Add `TPNiOSOperaSDKAdapter` to your app target. `OpAdxSdk` (pinned to `2.16.1`) and the TopOn SDK (`TPNiOS`) are pulled in automatically as dependencies — **no need to add them separately**
+5. Add **`-ObjC`** to your app target's **Build Settings > Other Linker Flags** (required)
+
+#### Add in Package.swift
+
+```swift
+dependencies: [
+    .package(url: "https://github.com/operaads/TPNiOSOperaSDKAdapter", exact: "2.16.100")
+],
+targets: [
+    .target(
+        name: "YourApp",
+        dependencies: [
+            .product(name: "TPNiOSOperaSDKAdapter", package: "TPNiOSOperaSDKAdapter")
+        ]
+    )
+]
+```
+
+#### Notes
+
+- **`-ObjC` is required**: the adapter is a static library loaded by TopOn by class name at runtime and is never referenced directly in code. Without `-ObjC` the linker strips the adapter classes, TopOn cannot find the Opera adapter at runtime, and ads will not fill.
+- **TopOn SDK version range**: SPM pulls `TPNiOS` from [TPNiOS_SPM](https://github.com/topon-packages/TPNiOS_SPM) within `6.5.86 ..< 7.0.0`. If your project already adds the TopOn SDK via SPM, its version must fall within this range.
+- **Do not mix CocoaPods and SPM**: each SDK (OpAdxSdk, the TopOn SDK, this adapter) must be integrated in only one way, otherwise you will get duplicate symbols.
+- **Migrating from CocoaPods**: remove `OpAdxSdk` and `TPNiOSOperaSDKAdapter` from your `Podfile` (and the TopOn SDK too if you move it to SPM), run `pod install`, then add the SPM dependency as above. `-ObjC` may previously have come from the CocoaPods xcconfig, so add it to your app target manually after migrating.
+
+> TopOn's official SPM package starts at 6.5.86, so SPM requires TPNiOS ≥ 6.5.86 (CocoaPods still supports 6.5.34+).
+
 
 ### CocoaPods
 
@@ -288,6 +341,7 @@ Use TopOn's standard APIs to load and show ads:
 ### 2.16.1.0 (2026-12-14)
 - Upgraded OpAdxSdk dependency to 2.16.1
 - CocoaPods Trunk is read-only; CocoaPods integration now uses git references (see "Important" at the top)
+- Added Swift Package Manager support; SPM version is `2.16.100`
 
 ### 2.16.0.1 (2026-12-02)
 - Fix missing atOnAdVideoStart in TopOn rewarded adapter
